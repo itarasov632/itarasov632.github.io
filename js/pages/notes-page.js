@@ -23,6 +23,7 @@
     let ready = false;
     let cloud;
     let editStart = '';
+    const assets = new Map();
 
     DOMPurify.addHook('uponSanitizeAttribute', (node, attribute) => {
         const { attrName, attrValue } = attribute;
@@ -67,6 +68,7 @@
         $('view-mode').disabled = locked;
         $('edit-mode').disabled = locked;
         $('backups').disabled = locked;
+        $('github').disabled = !ready || busy;
         $('empty').querySelector('button').disabled = locked;
         $('view-actions').hidden = !ready || editing;
         $('edit-actions').hidden = !editing;
@@ -80,6 +82,31 @@
     function renderDocument() {
         $('reading').innerHTML = current.html;
         paint();
+    }
+
+    function loadAsset(filename) {
+        if (!assets.has(filename)) {
+            const loading = new Promise((resolve, reject) => {
+                const css = filename.endsWith('.css');
+                const element = document.createElement(css ? 'link' : 'script');
+                const path = `../js/vendor/${filename}`;
+                if (css) {
+                    element.rel = 'stylesheet';
+                    element.href = path;
+                } else {
+                    element.src = path;
+                }
+                element.onload = resolve;
+                element.onerror = () => {
+                    element.remove();
+                    assets.delete(filename);
+                    reject(new Error('Не удалось загрузить компоненты конспекта. Проверьте соединение и попробуйте снова.'));
+                };
+                document.head.append(element);
+            });
+            assets.set(filename, loading);
+        }
+        return assets.get(filename);
     }
 
     function initEditor() {
@@ -108,11 +135,17 @@
         }, true);
     }
 
-    function beginEdit() {
+    async function beginEdit() {
         if (editing || busy || cloudBusy || !ready) return;
-        editing = true;
+        busy = true;
         paint();
         try {
+            if (!editor) {
+                message('Загрузка редактора…');
+                await Promise.all([loadAsset('jodit-4.21.0.min.css'), loadAsset('jodit-4.21.0.min.js')]);
+            }
+            editing = true;
+            paint();
             initEditor();
             editor.value = current.html;
             editStart = editor.value;
@@ -122,8 +155,10 @@
         } catch (error) {
             console.error(error);
             editing = false;
-            paint();
             message('Не удалось открыть редактор. Обновите страницу и попробуйте снова.', true);
+        } finally {
+            busy = false;
+            paint();
         }
     }
 
@@ -218,6 +253,7 @@
         try {
             if (file.size > 16 * 1024 * 1024) throw new Error('Выберите файл размером до 16 МБ.');
             const word = /\.docx$/i.test(file.name);
+            if (word) await loadAsset('fflate-0.8.3.min.js');
             const html = clean(word ? importNotesDocx(await file.arrayBuffer()) : NotesStorage.parse(await file.text()));
             await replaceDocument(html, word ? 'Импорт из Word' : 'Импорт копии');
             message(word ? 'Конспект импортирован из Word и сохранён в браузере.' : 'Копия открыта и сохранена в браузере.');
