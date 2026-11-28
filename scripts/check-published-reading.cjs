@@ -21,10 +21,17 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
   assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));assert(!/махрадж/i.test(await p.locator('body').innerText()));
   if(name==='surah'){assert.equal(await p.locator('.ayah img').count(),4);await p.locator('.ayah img').first().click();await p.waitForFunction(()=>currentAudio&&!currentAudio.paused&&currentAudio.currentTime>0);assert.equal(await p.locator('.ayah.playing').count(),1)}
   if(name==='kursi'){assert.equal(await p.locator('.fragment img').count(),8);await p.locator('.fragment img').first().click();assert.match(await p.locator('#audioStatus').innerText(),/пока не добавлена/)}
-  if(name==='dhikr'){assert.equal(await p.locator('.recite img').count(),11);await p.locator('.recite').nth(1).locator('img').click();await p.waitForFunction(()=>document.getElementById('audio-al-hashr-22-1').currentTime>0);assert.equal(await p.locator('.recite.playing').count(),1)}
+  if(name==='dhikr'){
+   assert.equal(await p.locator('.recite img').count(),15);
+   for(const id of ['audio-al-hashr-22-1','audio-dua-al-haqq-5']){
+    await p.locator(`[aria-controls="${id}"] img`).click();
+    await p.waitForFunction(id=>document.getElementById(id).currentTime>0,id);
+    assert.equal(await p.locator('.recite.playing').count(),1);
+   }
+  }
   await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:path.join(out,'mobile-'+name+'.png')});
   await p.screenshot({path:path.join(out,'full-'+name+'.png'),fullPage:true});
  }
- assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);await b.close();const report={status:'PASS',revision,verifiedFiles:count,verifiedImages:Object.keys(manifest.cards).length,mobilePages:5,realAudio:['112_1.mp3','al-hashr-22-1.mp3'],errors,bad};
+ assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);await b.close();const report={status:'PASS',revision,verifiedFiles:count,verifiedImages:Object.keys(manifest.cards).length,mobilePages:5,realAudio:['112_1.mp3','al-hashr-22-1.mp3','dua-al-haqq-5.mp3'],errors,bad};
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -51,10 +51,11 @@ const files=(s,a)=>[96,98].includes(s)?[]:s===67&&a!=='basmala'?(mulk[a]||[]).ma
  for(let i=1;i<=8;i++){assert((await page.evaluate(()=>currentAudio.src)).endsWith('/'+i+'.mp3'));await page.evaluate(()=>currentAudio.onended())}assert.equal(await page.locator('.playing').count(),0);
  console.log('PASS: 189 surah cards, grouped audio, repeat/switch, navigation, full sequences, eight Kursi fixtures.');
  }
- await goto('/pages/dhikr.html');await inspect('dhikr',true);assert.equal(await page.locator('.recite img').count(),11);
+ await goto('/pages/dhikr.html');await inspect('dhikr',true);assert.equal(await page.locator('.recite img').count(),15);
+ assert.equal(await page.locator('#dua-al-haqq .card').count(),4);
  // Real MP3 decoding, card matching, restart and exclusive playback in WebKit.
- for(let i=0;i<11;i++){
-  const btn=page.locator('.recite').nth(i);const id=await btn.getAttribute('aria-controls');await btn.locator('img').click();
+ for(const btn of await page.locator('.recite').all()){
+  const id=await btn.getAttribute('aria-controls');await btn.locator('img').click();
   await page.waitForFunction(id=>{const a=document.getElementById(id);return !a.paused&&a.currentTime>0&&a.readyState>=2},id);
   assert.equal(await page.locator('.recite.playing').count(),1);assert.equal(await btn.getAttribute('aria-pressed'),'true');
   await page.evaluate(id=>{
