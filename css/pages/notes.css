@@ -1,0 +1,216 @@
+.notes > main {
+    max-width: 1080px;
+}
+
+.notes main > header h1 {
+    margin: 0;
+}
+
+.notes-controls, .notes-actions, .notes-dialog-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.notes-controls {
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.notes-status {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.notes-status:empty {
+    display: none;
+}
+
+.notes-status[data-error="true"] {
+    color: #a13b2a;
+}
+
+.notes-actions > button, .notes-dialog-heading > button, .notes-primary, .notes-versions button {
+    border: 1px solid var(--line);
+    background: #fffdf9;
+    color: var(--ink);
+    padding: 8px 13px;
+}
+
+.notes-actions > button[aria-pressed="true"] {
+    background: #e2eee7;
+    border-color: #cbded3;
+}
+
+.notes button.notes-primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+}
+
+.notes-document, .notes-empty, .notes #notes-editor .jodit-container {
+    background: #fffdf9;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.notes-document, .notes-empty {
+    padding: clamp(14px, 4vw, 48px);
+}
+
+.notes-empty {
+    min-height: 180px;
+}
+
+.notes-empty p {
+    margin: 0 0 14px;
+}
+
+.notes-document, .notes #notes-editor .jodit-wysiwyg {
+    color: #262927;
+    font: 1rem/1.5 'Segoe UI', system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.notes-document p, .notes #notes-editor .jodit-wysiwyg p {
+    margin-block: 0 0.65em;
+}
+
+.notes-document [id] {
+    scroll-margin-top: 20px;
+}
+
+.notes-document img, .notes #notes-editor .jodit-wysiwyg img {
+    max-width: 100%;
+    height: auto;
+}
+
+.notes-document table, .notes #notes-editor .jodit-wysiwyg table {
+    max-width: 100%;
+    border-collapse: collapse;
+}
+
+.notes-document :is(td, th), .notes #notes-editor .jodit-wysiwyg :is(td, th) {
+    border: 1px solid var(--line);
+    padding: 0.3em 0.55em;
+}
+
+.notes-document :is(ol, ul), .notes #notes-editor .jodit-wysiwyg :is(ol, ul) {
+    padding-inline-start: 1.7em;
+}
+
+.notes-document .notes-toc, .notes #notes-editor .jodit-wysiwyg .notes-toc {
+    margin: 1em 0 1.6em;
+    padding: 1em;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.notes-document .notes-toc p, .notes #notes-editor .jodit-wysiwyg .notes-toc p {
+    margin-block: 0.25em;
+}
+
+.notes #notes-editor {
+    min-width: 0;
+}
+
+.notes #notes-editor .jodit-toolbar__box {
+    background: #eef3ed;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.notes :is(#notes-editor, .jodit-popup, .jodit-dialog) button {
+    border-radius: 4px !important;
+    min-height: 36px;
+}
+
+.notes #notes-editor .jodit-wysiwyg {
+    padding: clamp(12px, 3vw, 32px);
+    background: #fffdf9;
+}
+
+.notes dialog {
+    width: min(100% - 24px, 535px);
+    max-height: calc(100% - 24px);
+    padding: clamp(14px, 4vw, 26px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fffdf9;
+    color: var(--ink);
+}
+
+.notes dialog::backdrop {
+    background: #173b35a6;
+}
+
+.notes-dialog-heading {
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.notes-dialog-heading h2 {
+    margin: 0;
+}
+
+.notes dialog p {
+    font-size: 0.9rem;
+}
+
+.notes dialog .notes-status {
+    margin-top: 12px;
+}
+
+.notes #notes-cloud-form {
+    display: grid;
+    gap: 10px;
+    align-items: start;
+}
+
+.notes #notes-cloud-form p {
+    margin: 0;
+}
+
+.notes-cloud-links {
+    gap: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.notes #notes-cloud-form label {
+    display: grid;
+    gap: 4px;
+    font-size: 0.9rem;
+}
+
+.notes #notes-cloud-form input {
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+    padding: 8px 12px;
+}
+
+.notes-versions {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.notes-versions li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 540px) {
+    .notes-controls {
+        display: grid;
+        gap: 8px;
+    }
+}

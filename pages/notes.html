@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+    <title>Конспект · Второй учитель</title>
+    <link rel="stylesheet" href="../css/watercolor.css?v=20261115-webp-1">
+    <link rel="stylesheet" href="../js/vendor/jodit-4.21.0.min.css">
+    <link rel="stylesheet" href="../css/pages/notes.css">
+    <script defer src="../js/vendor/dompurify-3.5.0.min.js"></script>
+    <script defer src="../js/vendor/fflate-0.8.3.min.js"></script>
+    <script defer src="../js/vendor/jodit-4.21.0.min.js"></script>
+    <script defer src="../js/notes-docx.js"></script>
+    <script defer src="../js/notes-storage.js"></script>
+    <script defer src="../js/pages/notes-page.js"></script>
+</head>
+<body class="notes">
+    <main>
+        <header>
+            <a class="back" href="../index.html" aria-label="На главную">←</a>
+            <h1>Конспект</h1>
+        </header>
+        <div class="notes-controls">
+            <div class="notes-actions" aria-label="Режим конспекта">
+                <button type="button" id="notes-view-mode" aria-pressed="true" disabled>Просмотр</button>
+                <button type="button" id="notes-edit-mode" aria-pressed="false" disabled>Редактирование</button>
+            </div>
+            <div class="notes-actions" id="notes-view-actions" hidden>
+                <button type="button" id="notes-backups">Копии</button>
+                <button type="button" id="notes-github">GitHub</button>
+            </div>
+            <div class="notes-actions" id="notes-edit-actions" hidden>
+                <button type="button" class="notes-primary" id="notes-save">Сохранить</button>
+                <button type="button" id="notes-cancel">Отмена</button>
+                <button type="button" id="notes-draft" hidden>Скачать черновик</button>
+            </div>
+            <p id="notes-status" class="notes-status" role="status">Загрузка конспекта…</p>
+        </div>
+
+        <article id="notes-reading" class="notes-document" aria-label="Текст конспекта" hidden></article>
+        <section id="notes-empty" class="notes-empty" hidden>
+            <p>Загрузите конспект из Word или начните с чистого листа.</p>
+            <button type="button" class="notes-primary" data-import-notes>Загрузить конспект</button>
+        </section>
+        <div id="notes-editor" hidden><textarea id="notes-input" aria-label="Текст конспекта"></textarea></div>
+        <input type="file" id="notes-file" accept=".docx,.json" hidden>
+
+        <dialog id="notes-backup-dialog" aria-labelledby="notes-backup-title">
+            <div class="notes-dialog-heading">
+                <h2 id="notes-backup-title">Резервные копии</h2>
+                <button type="button" data-close aria-label="Закрыть">×</button>
+            </div>
+            <div class="notes-actions">
+                <button type="button" id="notes-download">Скачать текущую</button>
+                <button type="button" data-import-notes>Загрузить Word или копию</button>
+            </div>
+            <p>В этом браузере хранятся до 20 предыдущих версий. Скачанную копию можно открыть на другом устройстве.</p>
+            <ul id="notes-versions" class="notes-versions"></ul>
+            <p id="notes-no-versions">Предыдущих версий пока нет.</p>
+        </dialog>
+
+        <dialog id="notes-cloud-dialog" aria-labelledby="notes-cloud-title">
+            <div class="notes-dialog-heading">
+                <h2 id="notes-cloud-title">Копия на GitHub</h2>
+                <button type="button" data-close aria-label="Закрыть">×</button>
+            </div>
+            <form id="notes-cloud-form" autocomplete="off">
+                <p>Создайте отдельный закрытый репозиторий с README. Выпустите для него fine-grained token с разрешением <strong>Contents → Read and write</strong>. Токен хранится в памяти вкладки до её закрытия или перезагрузки.</p>
+                <div class="notes-actions notes-cloud-links">
+                    <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">Создать репозиторий</a>
+                    <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать токен</a>
+                </div>
+                <label>Репозиторий<input id="notes-repository" type="text" placeholder="владелец/репозиторий" required autocapitalize="off" spellcheck="false"></label>
+                <label>Токен GitHub<input id="notes-token" type="password" required autocomplete="off"></label>
+                <button type="submit" id="notes-connect" class="notes-primary">Подключить</button>
+            </form>
+            <div id="notes-cloud-actions" hidden>
+                <p id="notes-cloud-repo"></p>
+                <div class="notes-actions">
+                    <button type="button" id="notes-cloud-save">Сохранить на GitHub</button>
+                    <button type="button" id="notes-cloud-load">Открыть с GitHub</button>
+                    <button type="button" id="notes-disconnect">Отключить</button>
+                </div>
+                <p><a id="notes-cloud-history" target="_blank" rel="noopener noreferrer">История версий на GitHub</a></p>
+            </div>
+            <p id="notes-cloud-status" class="notes-status" role="status"></p>
+        </dialog>
+        <noscript>Для просмотра и редактирования конспекта включите JavaScript.</noscript>
+    </main>
+</body>
+</html>
